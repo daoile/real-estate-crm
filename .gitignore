@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+# Your data: the database, the files and the server's own secret. Never commit it.
+/data/
+.env
+.env.*
+!.env.example
+.DS_Store
+test-results/
+playwright-report/
+# Written by the development server for coding assistants.
+/apps/web/AGENTS.md
+/apps/web/CLAUDE.md

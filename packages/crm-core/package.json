@@ -1,0 +1,29 @@
+{
+  "name": "@snapledger/crm-core",
+  "version": "1.0.0",
+  "license": "AGPL-3.0-or-later",
+  "description": "The CRM core: customers' records with steps, document requests, messages, enquiries, appointments, a catalogue and the team's permissions. It knows no trade and no accounting; a trade and a money side plug in from outside. `.` is pure and runs anywhere; `./server` holds the commands and talks to a database it is given.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "default": "./dist/server/index.js"
+    }
+  },
+  "typesVersions": { "*": { "server": ["./dist/server/index.d.ts"] } },
+  "scripts": {
+    "build": "npx tsc",
+    "dev": "npx tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "~5.9.2"
+  },
+  "private": true
+}

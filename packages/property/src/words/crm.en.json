@@ -1,0 +1,118 @@
+{
+  "site": {
+    "customersLead": "Buyers, tenants and sellers, with their open deals.",
+    "colOpen": "Open deals",
+    "today": {
+      "appointments": "Viewings today",
+      "noAppointments": "No viewings today.",
+      "mine": "My deals",
+      "everyones": "Deals in progress"
+    },
+    "appointments": {
+      "title": "Viewings",
+      "add": "New viewing",
+      "edit": "Change the viewing",
+      "empty": "No viewings ahead.",
+      "item": "The property"
+    }
+  },
+  "customer": {
+    "records": "Deals",
+    "tabs": {
+      "records": "Deals"
+    },
+    "none": "No deals yet.",
+    "newRecord": "New deal",
+    "create": "Open the deal"
+  },
+  "workbench": {
+    "subtitle": "Every deal in progress, and who it is waiting on.",
+    "filters": {
+      "authority": "Waiting on a bank or developer"
+    }
+  },
+  "waiting": {
+    "authority": "Bank / developer"
+  },
+  "record": {
+    "title": "Deal",
+    "notFound": "This deal could not be found.",
+    "tabs": {
+      "application": "Details"
+    }
+  },
+  "refusal": {
+    "record_missing": "This deal could not be found.",
+    "record_closed": "This deal is closed.",
+    "record_state": "This deal is not in progress.",
+    "stale_revision": "Someone else changed this deal — it has been reloaded.",
+    "commission_received": "This commission is already marked as received. Undo that first.",
+    "commission_missing": "Set the agreed price and the rate first.",
+    "person_suspended": "This person is suspended. Let them back in first.",
+    "mail_off": "E-mail is not set up here. Answer by phone, WhatsApp or from your own mailbox.",
+    "agency_currency": "A currency is three capital letters, such as AED.",
+    "time_zone": "This time zone is not known.",
+    "logo_type": "Use a PNG, JPEG or WebP picture up to 1 MB.",
+    "own_role": "You cannot do this to yourself.",
+    "currency_in_use": "Listings or deals are in the old currency. Take the sample listings away and change the currency before you add your own.",
+    "rate_invalid": "A rate is between 0.01% and 100%.",
+    "customer_required": "Choose the customer, or write down a new one.",
+    "commission_invoiced": "Its invoice is out already. Cancel the invoice in SnapLedger first.",
+    "in_snapledger": "This is done in SnapLedger now.",
+    "snapledger_away": "SnapLedger does not answer. Please try again in a few minutes.",
+    "moving_now": "The data is being moved to SnapLedger. Please wait until it is done.",
+    "area_not_listed": "SnapLedger does not have this area in its list yet.",
+    "file_not_taken": "The file could not be sent. Please try again."
+  },
+  "answers": {
+    "title": "Details",
+    "hint": "What the customer is looking for, and the property."
+  },
+  "actions": {
+    "cancel": "Cancel deal"
+  },
+  "dialogs": {
+    "cancelTitle": "Cancel this deal?",
+    "cancelConfirm": "Cancel the deal"
+  },
+  "timeline": {
+    "events": {
+      "created": "Deal opened",
+      "commission_set": "Commission set",
+      "commission_received": "Commission received",
+      "commission_reopened": "Commission marked as not received"
+    }
+  },
+  "enquiries": {
+    "state": {
+      "converted": "Deal opened"
+    },
+    "subtitle": "What people ask on your website. Answer, open a deal, or close it.",
+    "toApplication": "Open a deal"
+  },
+  "nav": {
+    "newApplication": "New deal"
+  },
+  "newApplication": {
+    "title": "New deal",
+    "send": "Open the deal",
+    "openApplication": "Open the deal",
+    "subtitle": "Who the customer is, what they are looking for, and who handles it.",
+    "agreed": "What the customer is looking for",
+    "agreedHint": "Optional. You can add more later."
+  },
+  "roles": {
+    "case_officer": "Broker"
+  },
+  "roleHelp": {
+    "manager": "Works on and reviews every deal, handles payments.",
+    "case_officer": "Works on deals.",
+    "finance": "Sees the deals and handles payments.",
+    "viewer": "Sees the deals, changes nothing."
+  },
+  "team": {
+    "subtitle": "Who works on your deals, and what each person may do.",
+    "requestsEmpty": "Nobody is waiting. Invite people below.",
+    "removeBody": "They lose access to your CRM at once. Their past work stays on the deals."
+  }
+}

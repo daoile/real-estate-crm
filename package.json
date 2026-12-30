@@ -1,0 +1,22 @@
+{
+  "name": "daoile-real-estate-crm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A free, open-source website and CRM for property agencies: listings, enquiries, viewings, deals and commissions.",
+  "license": "AGPL-3.0-or-later",
+  "author": "DAOILE CONSULTING - FZCO",
+  "repository": { "type": "git", "url": "https://github.com/daoile/real-estate-crm.git" },
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "dev": "node scripts/start.mjs --dev",
+    "build": "node scripts/start.mjs --build-only",
+    "test": "pnpm run build:core && pnpm --filter web run test",
+    "typecheck": "pnpm run build:core && pnpm --filter @daoile/property run typecheck && pnpm --filter web run typecheck",
+    "check": "node scripts/check-core.mjs && node scripts/check-licences.mjs",
+    "build:core": "pnpm --filter @snapledger/crm-core run build",
+    "owner-password": "node scripts/owner-password.mjs"
+  }
+}

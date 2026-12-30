@@ -1,0 +1,29 @@
+{
+  "name": "@snapledger/crm-ui-core",
+  "version": "1.0.0",
+  "license": "AGPL-3.0-or-later",
+  "description": "The CRM office's screens: the hooks, the decisions they take, the pages (today, enquiries, appointments, customers, a record, the work in progress) and their look. It knows no trade and no money side; a trade, a money side, the words and the calls to the server are handed in. `.` runs on web and phone; `./office` is the web pages.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./office": "./src/office/index.ts",
+    "./office.css": "./src/office/office.css",
+    "./words/*": "./src/words/*.ts"
+  },
+  "scripts": {
+    "typecheck": "npx tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@snapledger/crm-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.56.2",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.6",
+    "typescript": "~5.9.2"
+  },
+  "private": true
+}

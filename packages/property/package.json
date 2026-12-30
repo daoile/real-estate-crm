@@ -1,0 +1,14 @@
+{
+  "name": "@daoile/property",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "description": "What makes the CRM a property agency's: its listings, its deals, its commission, its words and its sample data.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": { ".": "./src/index.ts", "./words": "./src/words/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit -p tsconfig.json" },
+  "dependencies": { "@snapledger/crm-core": "workspace:*", "@snapledger/crm-ui-core": "workspace:*" },
+  "devDependencies": { "typescript": "~5.9.2" }
+}

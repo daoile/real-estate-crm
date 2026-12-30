@@ -1,0 +1,85 @@
+# Third-party packages
+
+The packages this CRM is installed with, from `pnpm-lock.yaml`, and the licence each one names. They keep their own licences; the full
+texts come with the packages in `node_modules`. Made by `node scripts/check-licences.mjs --write`.
+
+| Package | Version | Licence |
+|---|---|---|
+| @better-auth/core | 1.7.32 | MIT |
+| @better-auth/drizzle-adapter | 1.7.32 | MIT |
+| @better-auth/kysely-adapter | 1.7.32 | MIT |
+| @better-auth/memory-adapter | 1.7.32 | MIT |
+| @better-auth/mongo-adapter | 1.7.32 | MIT |
+| @better-auth/prisma-adapter | 1.7.32 | MIT |
+| @better-auth/telemetry | 1.7.32 | MIT |
+| @better-auth/utils | 0.5.3 | MIT |
+| @better-fetch/fetch | 1.3.3 | MIT |
+| @electric-sql/pglite | 0.6.4 | Apache-2.0 |
+| @esbuild/* | 0.28.2 | MIT |
+| @fontsource-variable/onest | 6.0.1 | OFL-1.1 |
+| @fontsource/ibm-plex-sans-arabic | 6.0.0 | OFL-1.1 |
+| @img/colour | 1.1.0 | MIT |
+| @img/sharp-* | 0.35.6 | Apache-2.0 |
+| @img/sharp-libvips-* | 1.3.5 | LGPL-3.0-or-later |
+| @next/env | 16.5.3 | MIT |
+| @next/safe-image-optimization | 0.0.5 | MIT |
+| @next/safe-image-optimization-* | 0.0.5 | MIT |
+| @next/swc-* | 16.5.3 | MIT |
+| @noble/ciphers | 2.5.0 | MIT |
+| @noble/hashes | 2.5.1 | MIT |
+| @playwright/test | 1.66.1 | Apache-2.0 |
+| @standard-schema/spec | 1.1.0 | MIT |
+| @swc/helpers | 0.5.24 | Apache-2.0 |
+| @tanstack/query-core | 5.109.0 | MIT |
+| @tanstack/react-query | 5.109.0 | MIT |
+| @types/node | 20.19.43, 22.20.8 | MIT |
+| @types/pg | 8.23.1 | MIT |
+| @types/react | 19.3.4 | MIT |
+| @types/react-dom | 19.3.0 | MIT |
+| aws4fetch | 1.0.20 | MIT |
+| baseline-browser-mapping | 2.11.46 | Apache-2.0 |
+| better-auth | 1.7.32 | MIT |
+| better-call | 1.4.6 | MIT |
+| caniuse-lite | 1.0.30001835 | CC-BY-4.0 |
+| client-only | 0.0.1 | MIT |
+| csstype | 3.2.4 | MIT |
+| defu | 6.1.7 | MIT |
+| detect-libc | 2.1.2 | Apache-2.0 |
+| esbuild | 0.28.2 | MIT |
+| fsevents | 2.3.3 | MIT |
+| jose | 6.3.1 | MIT |
+| kysely | 0.29.10 | MIT |
+| nanoid | 3.3.20 | MIT |
+| nanostores | 1.5.5 | MIT |
+| next | 16.5.3 | MIT |
+| pg | 8.23.1 | MIT |
+| pg-cloudflare | 1.4.1 | MIT |
+| pg-connection-string | 2.14.1 | MIT |
+| pg-int8 | 1.0.1 | ISC |
+| pg-pool | 3.14.0 | MIT |
+| pg-protocol | 1.16.1 | MIT |
+| pg-types | 2.2.0 | MIT |
+| pgpass | 1.0.5 | MIT |
+| picocolors | 1.1.1 | ISC |
+| playwright | 1.66.1 | Apache-2.0 |
+| playwright-core | 1.66.1 | Apache-2.0 |
+| postcss | 8.5.23 | MIT |
+| postgres-array | 2.0.0 | MIT |
+| postgres-bytea | 1.0.1 | MIT |
+| postgres-date | 1.0.7 | MIT |
+| postgres-interval | 1.2.0 | MIT |
+| react | 19.3.1 | MIT |
+| react-dom | 19.3.1 | MIT |
+| rou3 | 0.9.2 | MIT |
+| scheduler | 0.28.0 | MIT |
+| semver | 7.8.6 | ISC |
+| set-cookie-parser | 3.2.3 | MIT |
+| sharp | 0.35.6 | Apache-2.0 |
+| source-map-js | 1.3.0 | BSD-3-Clause |
+| split2 | 4.2.0 | ISC |
+| styled-jsx | 5.1.6 | MIT |
+| tsx | 4.23.18 | MIT |
+| typescript | 5.9.3 | Apache-2.0 |
+| undici-types | 6.21.0 | MIT |
+| xtend | 4.0.2 | MIT |
+| zod | 4.6.7 | MIT |
