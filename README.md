@@ -3,6 +3,8 @@
 A free, open-source website and CRM for property agencies: listings, enquiries, viewings, deals and commissions. Built by Daoile.
 Runs on its own, or with SnapLedger for invoices, accounting, VAT and WhatsApp assistants.
 
+See it live: <https://realestate.snap-ledger.ai>, a made-up agency in Dubai, running with SnapLedger.
+
 ![The website of an agency: search, latest homes](docs/images/website.jpg)
 
 ## Your website and your office are one thing
@@ -73,6 +75,8 @@ It comes with a made-up agency and ten sample listings, so there is something to
 Settings, write your agency's name, and add your first listing.
 
 Putting it on the internet, PostgreSQL, S3, backups and updates: **[the install guide](docs/INSTALL.md)**.
+
+Does it help your agency? A star on GitHub helps the next one find it.
 
 ## On its own, or with SnapLedger
 
