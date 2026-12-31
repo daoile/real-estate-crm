@@ -49,5 +49,10 @@ ${all.map((x) => `| ${x.name} | ${[...x.versions].sort().join(', ')} | ${x.licen
 `;
 const file = path.join(root, 'THIRD_PARTY_LICENCES.md');
 if (process.argv.includes('--write')) { writeFileSync(file, text); console.log(`${all.length} packages written to THIRD_PARTY_LICENCES.md.`); }
-else if (!existsSync(file) || readFileSync(file, 'utf8') !== text) { console.error('THIRD_PARTY_LICENCES.md is out of date: node scripts/check-licences.mjs --write'); process.exit(1); }
-else console.log(`${all.length} packages, every licence goes with the AGPL.`);
+else {
+  // Some packages are installed on one kind of computer only, so a line may be more than this machine has; never less.
+  const listed = new Map((existsSync(file) ? readFileSync(file, 'utf8') : '').split('\n').filter((l) => l.startsWith('| ')).map((l) => l.split(' | ')).map(([n, v, li]) => [`${n.slice(2)} ${li?.replace(/ \|$/, '')}`, v.split(', ')]));
+  const missing = all.filter((x) => [...x.versions].some((v) => !listed.get(`${x.name} ${x.licence}`)?.includes(v)));
+  if (missing.length) { console.error(`THIRD_PARTY_LICENCES.md is out of date: node scripts/check-licences.mjs --write\n  ${missing.map((x) => `${x.name} ${[...x.versions].join(', ')}: ${x.licence}`).join('\n  ')}`); process.exit(1); }
+  console.log(`${all.length} packages, every licence goes with the AGPL.`);
+}

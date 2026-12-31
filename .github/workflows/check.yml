@@ -1,0 +1,64 @@
+name: check
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm typecheck
+      - run: pnpm test
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build --wait --wait-timeout 180
+      - name: The website and the office answer, and the data outlives the container
+        run: |
+          page() { curl -fsSL -o page.html -w '%{http_code} %{url_effective}\n' "http://localhost:3000$1" && grep -qi '<html' page.html; }
+          page / && page /office
+          docker compose exec -T crm node scripts/owner-password.mjs | grep -q '/new-password#token='
+          docker compose exec -T crm sh -c 'echo kept > /data/probe && id -u' | grep -qx 1000
+          docker compose down && docker compose up -d --wait --wait-timeout 180
+          docker compose exec -T crm cat /data/probe | grep -qx kept
+          page /
+          docker image ls ghcr.io/daoile/real-estate-crm
+      - if: failure()
+        run: docker compose logs --tail 200
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [code, image]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: '${{ github.actor }}', password: '${{ secrets.GITHUB_TOKEN }}' }
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/daoile/real-estate-crm
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

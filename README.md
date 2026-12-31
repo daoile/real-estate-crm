@@ -50,7 +50,15 @@ service.
 
 ## Run it in five minutes
 
-You need [Node.js 22 or newer](https://nodejs.org) and [pnpm](https://pnpm.io/installation).
+With [Docker](https://docs.docker.com/get-docker/):
+
+```sh
+git clone https://github.com/daoile/real-estate-crm
+cd real-estate-crm
+docker compose up -d
+```
+
+Without Docker you need [Node.js 22 or newer](https://nodejs.org) and [pnpm](https://pnpm.io/installation).
 
 ```sh
 git clone https://github.com/daoile/real-estate-crm

@@ -16,6 +16,25 @@ pnpm install && pnpm start
 The first start builds the pages, which takes from some seconds to a few minutes; later starts are immediate. Open
 <http://localhost:3000/office> and register: **the first person to register is the owner**. Everybody else comes by invitation.
 
+## With Docker
+
+```sh
+git clone https://github.com/daoile/real-estate-crm
+cd real-estate-crm
+docker compose up -d
+```
+
+The first start builds the pages, which takes a few minutes. Then open <http://localhost:3000/office> and register.
+
+- **Settings** go into a file named `.env` beside `compose.yaml`; run `docker compose up -d` again after a change. For the internet
+  you need `SITE_URL` and `TRUSTED_PROXIES`, as below.
+- **It answers to this computer only.** A web server with HTTPS on the same machine reaches it at `127.0.0.1:3000`. `PORT=8080`
+  chooses another port. `LISTEN=0.0.0.0` opens it to the network; register as the owner before you do that.
+- **The data** is in the volume `crm-data`. To back it up: `docker compose stop`, then
+  `docker compose run --rm --no-deps --user root -v "$PWD":/backup crm tar czf /backup/crm-data.tgz -C /data .`, then `docker compose start`.
+- **Updates**: make a backup, then `git pull && docker compose up -d --build`.
+- **The owner forgot the password**: `docker compose exec crm node scripts/owner-password.mjs`.
+
 ## On the internet
 
 1. **Register as the owner first**, before anybody else can reach the server.
